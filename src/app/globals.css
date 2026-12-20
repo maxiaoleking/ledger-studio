@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f5;
+  --border: #e4e7ec;
+  --border-strong: #d0d5dd;
+  --text: #101828;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+  --primary: #18181b;
+  --primary-fg: #ffffff;
+  --accent: #2563eb;
+  /* International convention: Income GREEN, Expense RED */
+  --income: #059669;
+  --income-soft: #ecfdf5;
+  --expense: #dc2626;
+  --expense-soft: #fef2f2;
+  --transfer: #2563eb;
+  --transfer-soft: #eff6ff;
+  --adjust: #d97706;
+  --adjust-soft: #fffbeb;
+}
+
+.dark {
+  --bg: #0b0d11;
+  --surface: #13161d;
+  --surface-muted: #1b1f29;
+  --border: #252a36;
+  --border-strong: #343b4b;
+  --text: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --primary: #f9fafb;
+  --primary-fg: #0b0d11;
+  --accent: #3b82f6;
+  --income: #10b981;
+  --income-soft: rgba(16, 185, 129, 0.14);
+  --expense: #f87171;
+  --expense-soft: rgba(248, 113, 113, 0.14);
+  --transfer: #60a5fa;
+  --transfer-soft: rgba(96, 165, 250, 0.14);
+  --adjust: #fbbf24;
+  --adjust-soft: rgba(251, 191, 36, 0.14);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn:hover { background: var(--surface-muted); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+.btn-primary:hover { opacity: 0.9; background: var(--primary); }
+
+.btn-income {
+  background: var(--income);
+  color: #fff;
+  border-color: var(--income);
+}
+.btn-income:hover { opacity: 0.92; }
+
+.btn-danger {
+  background: var(--expense-soft);
+  color: var(--expense);
+  border-color: transparent;
+}
+.btn-danger:hover { opacity: 0.85; }
+
+.input, .select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 0.48rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.input:focus, .select:focus {
+  border-color: var(--accent);
+}
